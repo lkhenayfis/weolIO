@@ -1,3 +1,9 @@
+# feat/vento-observado
+
+## New features
+
+* Add suporte a tabelas de vento observado com multiplas fontes no pacote
+
 # pfvIO 0.3.1
 
 ## Misc
