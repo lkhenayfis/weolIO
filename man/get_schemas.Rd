@@ -8,7 +8,7 @@ get_schemas(tabelas)
 }
 \arguments{
 \item{tabelas}{vetor com nomes de tabelas; sera validado e retorna erro caso alguma tabela
-solicitada nao conste no schema do pfv}
+solicitada nao conste no schema do weol}
 }
 \value{
 lista nomeada de schemas por tabela

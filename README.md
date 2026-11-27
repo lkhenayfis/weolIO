@@ -1,16 +1,16 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# pfvIO
+# weolIO
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/lkhenayfis/pfvIO/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/lkhenayfis/pfvIO/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/lkhenayfis/weolIO/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/lkhenayfis/weolIO/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
-coverage](https://codecov.io/gh/lkhenayfis/pfvIO/graph/badge.svg)](https://app.codecov.io/gh/lkhenayfis/pfvIO)
+coverage](https://codecov.io/gh/lkhenayfis/weolIO/graph/badge.svg)](https://app.codecov.io/gh/lkhenayfis/weolIO)
 <!-- badges: end -->
 
-The goal of pfvIO is to …
+The goal of weolIO is to …
 
 ## Instalacao
 
@@ -19,19 +19,19 @@ ser instalado diretamente a partir do repositorio utilizando:
 
 ``` r
 # Caso a biblioteca remotes nao esteja instalada, execute install.packages("remotes") primeiro
-remotes::install_github("lkhenayfis/pfvIO") # instalacao da versao de desenvolvimento
-remotes::install_github("lkhenayfis/pfvIO@*release") # instalacao da ultima versao fechada
+remotes::install_github("lkhenayfis/weolIO") # instalacao da versao de desenvolvimento
+remotes::install_github("lkhenayfis/weolIO@*release") # instalacao da ultima versao fechada
 ```
 
 ## Exemplo de uso
 
-O pacote `pfvIO` funciona a base de duas funcoes, essencialmente:
-`conectamock_pfv` e `get_dataset`. `conectamock_pfv` e necessaria para
+O pacote `weolIO` funciona a base de duas funcoes, essencialmente:
+`conectamock_weol` e `get_dataset`. `conectamock_weol` e necessaria para
 estabelecer uma conexao com o banco, esteja ele local ou num bucket s3
 
 ``` r
 # exemplo com os dados internos do pacote
-conn <- conectamock_pfv(system.file("extdata", package = "pfvIO"))
+conn <- conectamock_weol(system.file("extdata", package = "weolIO"))
 print(conn)
 #> * Banco 'mock' com tabelas: 
 #> 
@@ -141,4 +141,4 @@ lapply(dataset, head)
 ```
 
 Os argumentos nomeados de `get_dataset` correspondem aos subsets sendo
-aplicados. Para mais detalhes a respeito, use `help("pfvio_getters")`
+aplicados. Para mais detalhes a respeito, use `help("weolio_getters")`

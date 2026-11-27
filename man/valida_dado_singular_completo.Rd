@@ -7,7 +7,7 @@
 valida_dado_singular_completo(dt, nomes, tipos, limites)
 }
 \arguments{
-\item{dt}{dado lido por uma das funcoes \code{\link{pfvio_getters}}}
+\item{dt}{dado lido por uma das funcoes \code{\link{weolio_getters}}}
 
 \item{nomes}{vetor de nomes esperados das colunas}
 

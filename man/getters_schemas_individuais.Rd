@@ -32,5 +32,5 @@ get_schema_melhor_historico_geracao_sem_cortes()
 lista representando o schema da tabela
 }
 \description{
-Funcoes dummy que retornam um schema para cada tabela suportada pelo pfv
+Funcoes dummy que retornam um schema para cada tabela suportada pelo weol
 }

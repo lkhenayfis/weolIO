@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(pfvIO)
+library(weolIO)
 
-test_check("pfvIO")
+test_check("weolIO")

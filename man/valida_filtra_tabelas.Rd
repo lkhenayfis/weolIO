@@ -16,7 +16,7 @@ valida_filtra_tabelas(tabelas)
 Checa se os nomes em \code{tabelas} sao nomes validos no schema do banco
 }
 \details{
-O PFV atualmente suporta as tabelas
+O WEOL atualmente suporta as tabelas
 \itemize{
 \item \code{usinas}
 \item \code{potencia_disponivel_observada}

@@ -45,7 +45,7 @@ checa_extensao_suportada <- function(filename) {
     ext <- sub(".*\\.", "", filename)
     sups <- c("csv", "parquet", "parquet.gzip")
     if (!(ext %in% sups)) {
-        msg <- paste0("Extensao de arquivo .", ext, " nao e suportada pelo pfvIO")
+        msg <- paste0("Extensao de arquivo .", ext, " nao e suportada pelo weolIO")
         stop(msg)
     }
 }

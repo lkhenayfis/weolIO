@@ -7,7 +7,7 @@
 get_config(conn, ...)
 }
 \arguments{
-\item{conn}{um objeto de conexao com banco como gerado por \code{\link{conectamock_pfv}}}
+\item{conn}{um objeto de conexao com banco como gerado por \code{\link{conectamock_weol}}}
 
 \item{...}{sem uso, existe apenas para consistencia com as outras getters}
 }

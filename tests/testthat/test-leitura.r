@@ -2,14 +2,14 @@
 # de forma dedicada e o backend `dbinterface` tambem e exaustivamente testado por si so
 
 test_that("get_usinas", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_usinas(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "usinas", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_usinas(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -18,14 +18,14 @@ test_that("get_usinas", {
 })
 
 test_that("get_corte_observado", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_corte_observado(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "corte_observado", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_corte_observado(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -34,14 +34,14 @@ test_that("get_corte_observado", {
 })
 
 test_that("get_geracao_observada", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_geracao_observada(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "geracao_observada", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_geracao_observada(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -50,14 +50,14 @@ test_that("get_geracao_observada", {
 })
 
 test_that("get_irradiancia_observada", {
-    conn_local <- conectamock_pfv(system.file("extdata/", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/", package = "weolIO"))
     dt <- get_irradiancia_observada(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "irradiancia_observada", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_irradiancia_observada(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -66,14 +66,14 @@ test_that("get_irradiancia_observada", {
 })
 
 test_that("get_irradiancia_prevista", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_irradiancia_prevista(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "irradiancia_prevista", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_irradiancia_prevista(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -82,14 +82,14 @@ test_that("get_irradiancia_prevista", {
 })
 
 test_that("get_melhor_historico_geracao_sem_cortes", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_melhor_historico_geracao_sem_cortes(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "melhor_historico_geracao_sem_cortes", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_melhor_historico_geracao_sem_cortes(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -98,14 +98,14 @@ test_that("get_melhor_historico_geracao_sem_cortes", {
 })
 
 test_that("get_melhor_historico_geracao", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_melhor_historico_geracao(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "melhor_historico_geracao", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_melhor_historico_geracao(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -114,14 +114,14 @@ test_that("get_melhor_historico_geracao", {
 })
 
 test_that("get_potencia_disponivel_observada", {
-    conn_local <- conectamock_pfv(system.file("extdata/input", package = "pfvIO"))
+    conn_local <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
     dt <- get_potencia_disponivel_observada(conn_local, id_usina = "BAUFI3")
     expect_identical(
         dt,
         dbinterface::getfromdb(conn_local, "potencia_disponivel_observada", id_usina = "BAUFI3")
     )
 
-    conn_s3 <- conectamock_pfv("s3://ons-pem-historico/solar/pfvIO-teste")
+    conn_s3 <- conectamock_weol("s3://ons-pem-historico/solar/weolIO-teste")
     dt <- get_potencia_disponivel_observada(conn_s3, id_usina = "BAUFI3")
     expect_identical(
         dt,
@@ -130,13 +130,13 @@ test_that("get_potencia_disponivel_observada", {
 })
 
 test_that("get_config", {
-    local <- system.file("extdata/input", package = "pfvIO")
-    conn_local <- conectamock_pfv(local)
+    local <- system.file("extdata/input", package = "weolIO")
+    conn_local <- conectamock_weol(local)
     config_local <- get_config(conn_local)
     expect_equal(config_local, list(nome = 1))
 
-    s3 <- "s3://ons-pem-historico/solar/pfvIO-teste"
-    conn_s3 <- conectamock_pfv(s3)
+    s3 <- "s3://ons-pem-historico/solar/weolIO-teste"
+    conn_s3 <- conectamock_weol(s3)
     config_s3 <- get_config(conn_s3)
     expect_equal(config_s3, list(nome = 1))
 })

@@ -45,7 +45,7 @@ fix_uri_filetype <- function(schema, uri, fileType) {
 #' Wrapper para buscar schemas de multiplas tabelas suportadas pelo pacote
 #' 
 #' @param tabelas vetor com nomes de tabelas; sera validado e retorna erro caso alguma tabela
-#'     solicitada nao conste no schema do pfv
+#'     solicitada nao conste no schema do weol
 #' 
 #' @return lista nomeada de schemas por tabela
 
@@ -71,7 +71,7 @@ get_single_schema <- function(tabela) {
 
 #' Wrappers De Schemas Individuais
 #' 
-#' Funcoes dummy que retornam um schema para cada tabela suportada pelo pfv
+#' Funcoes dummy que retornam um schema para cada tabela suportada pelo weol
 #' 
 #' @return lista representando o schema da tabela
 #' 

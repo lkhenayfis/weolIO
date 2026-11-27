@@ -25,5 +25,5 @@ logger_setup <- function(level = Sys.getenv("LOG_LEVEL", unset = "info")) {
 #' @export
 
 get_pkg_logger <- function() {
-    get("lg", envir = asNamespace("pfvIO"))
+    get("lg", envir = asNamespace("weolIO"))
 }

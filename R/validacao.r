@@ -2,7 +2,7 @@
 #' 
 #' Checa se os nomes em `tabelas` sao nomes validos no schema do banco
 #' 
-#' O PFV atualmente suporta as tabelas
+#' O WEOL atualmente suporta as tabelas
 #' 
 #' * `usinas`
 #' * `potencia_disponivel_observada`
@@ -28,7 +28,7 @@ valida_filtra_tabelas <- function(tabelas) {
     if (!all(is_valid)) {
         invalidas <- tabelas[!is_valid]
         invalidas <- paste0(invalidas, collapse = ",")
-        msg <- paste0("Tabelas [", invalidas, "] nao sao reconhecidas por `pfvIO`")
+        msg <- paste0("Tabelas [", invalidas, "] nao sao reconhecidas por `weolIO`")
         stop(msg)
     }
 
@@ -69,7 +69,7 @@ supported_tables <- function() {
 #' 
 #' Realiza validacao de nomes, tipos e limites de valores das colunas de uma tabela lida
 #' 
-#' @param dt dado lido por uma das funcoes [`pfvio_getters`]
+#' @param dt dado lido por uma das funcoes [`weolio_getters`]
 #' @param nomes vetor de nomes esperados das colunas
 #' @param tipos vetor nomeado (nomes iguais aos das colunas) de tipos de dado esperados das colunas
 #' @param limites lista nomeada de (nomes iguais aos das colunas) de vetores indicando limite

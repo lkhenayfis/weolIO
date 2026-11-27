@@ -1,6 +1,6 @@
 #' Getters De Dados Individuais
 #' 
-#' Wrappers para acesso as tabelas do PFV em uma determinada conexao
+#' Wrappers para acesso as tabelas do WEOL em uma determinada conexao
 #' 
 #' O argumento `...` permite passar argumentos homonimos de colunas da tabela, cujos valores serao
 #' utilizados para realizar subset do dado.
@@ -17,7 +17,7 @@
 #' um dos limites; neste caso sera interpretado como "tudo a partir de" (caso de somente limite
 #' inicial) ou "tudo ate" (caso contrario).
 #' 
-#' @param conn um objeto de conexao com banco como gerado por [`conectamock_pfv`]
+#' @param conn um objeto de conexao com banco como gerado por [`conectamock_weol`]
 #' @param ... definicoes de subset. Veja Detalhes e Exemplos
 #' 
 #' @return todas as funcoes retornam um `data.table`, de dado que depende de qual funcao foi
@@ -26,8 +26,8 @@
 #' @examples 
 #' 
 #' # conexao com o banco
-#' dir  <- system.file("extdata/input", package = "pfvIO")
-#' conn <- conectamock_pfv(dir)
+#' dir  <- system.file("extdata/input", package = "weolIO")
+#' conn <- conectamock_weol(dir)
 #' 
 #' # buscando geracao observada de uma usina especifica e todas as fontes
 #' dt <- get_geracao_observada(conn, id_usina = "BAUFI1")
@@ -49,10 +49,10 @@
 #' 
 #' @seealso [`get_config`]
 #' 
-#' @name pfvio_getters
+#' @name weolio_getters
 NULL
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -72,7 +72,7 @@ get_usinas <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -92,7 +92,7 @@ get_potencia_disponivel_observada <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -112,7 +112,7 @@ get_geracao_observada <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -132,7 +132,7 @@ get_irradiancia_observada <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -152,7 +152,7 @@ get_corte_observado <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -172,7 +172,7 @@ get_irradiancia_prevista <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -192,7 +192,7 @@ get_melhor_historico_geracao <- function(conn, ...) {
     return(dt)
 }
 
-#' @rdname pfvio_getters
+#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -216,7 +216,7 @@ get_melhor_historico_geracao_sem_cortes <- function(conn, ...) {
 #' 
 #' Wrapper para acesso ao arquivo de configuracao no caminho de dados
 #' 
-#' @param conn um objeto de conexao com banco como gerado por [`conectamock_pfv`]
+#' @param conn um objeto de conexao com banco como gerado por [`conectamock_weol`]
 #' @param ... sem uso, existe apenas para consistencia com as outras getters
 #' 
 #' @return lista do arquivo de configuracao lido

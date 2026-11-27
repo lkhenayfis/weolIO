@@ -2,7 +2,7 @@ test_that("uri_methods", {
 
     # local -------------------------------------
 
-    local <- system.file("extdata/input", package = "pfvIO")
+    local <- system.file("extdata/input", package = "weolIO")
     uri <- classifica_uri(local)
 
     expect_equal(unclass(uri), local)
@@ -16,7 +16,7 @@ test_that("uri_methods", {
 
     # s3 ----------------------------------------
 
-    s3 <- "s3://ons-pem-historico/solar/pfvIO-teste"
+    s3 <- "s3://ons-pem-historico/solar/weolIO-teste"
     uri <- classifica_uri(s3)
 
     expect_equal(unclass(uri), s3)

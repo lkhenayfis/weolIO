@@ -3,10 +3,10 @@
 #' Gera uma conexao com banco no padrao `dbinterface` para uso das funcionalidades de leitura
 #' 
 #' Usualmente o `dbinterface` espera encontrar um arquivo `"schema.json"` a partir do qual montar o
-#' banco de dados. No caso do modelo PFV, e necessario fazer interface com os dados sem este
+#' banco de dados. No caso do modelo WEOL, e necessario fazer interface com os dados sem este
 #' arquivo, se baseando em schemas internamente definidos pelo pacote.
 #' 
-#' `conectamock_pfv` consiste em uma "volta" no processo natural de construcao do `mock` a partir de
+#' `conectamock_weol` consiste em uma "volta" no processo natural de construcao do `mock` a partir de
 #' um `"schema.json"`, realizando diversas de suas tarefas a partir dos schemas internos para gerar
 #' entao uma conexao com o banco
 #' 
@@ -15,20 +15,20 @@
 #' 
 #' @examples 
 #' 
-#' uri <- system.file("extdata/input", package = "pfvIO")
-#' conn <- conectamock_pfv(uri)
+#' uri <- system.file("extdata/input", package = "weolIO")
+#' conn <- conectamock_weol(uri)
 #' 
 #' \dontrun{
 #' # caso de um banco em bucket s3
 #' uri <- "s3://nome_do_bucket/prefixo/do/banco"
-#' conn <- conectamock_pfv(uri)
+#' conn <- conectamock_weol(uri)
 #' }
 #' 
 #' @return objeto `mock`; Veja [`dbinterface::conectamock`]
 #' 
 #' @export
 
-conectamock_pfv <- function(uri) {
+conectamock_weol <- function(uri) {
     uri <- classifica_uri(uri)
 
     arquivos  <- lista_arquivos(uri)
@@ -61,7 +61,7 @@ conectamock_pfv <- function(uri) {
 #' Gera um objeto `mock` "por fora" do `dbinterface`
 #' 
 #' @param tabelas lista de tabelas preprocessadas
-#' @param uri caminho local ou no s3 do banco. Veja [`conectamock_pfv`]
+#' @param uri caminho local ou no s3 do banco. Veja [`conectamock_weol`]
 #' @param config caminho local ou no s3 do arquivo de configuracao no banco
 #' 
 #' @return objeto `mock` de conexao com o banco
