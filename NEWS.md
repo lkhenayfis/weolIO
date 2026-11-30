@@ -1,7 +1,28 @@
-# master
+# weolIO 0.4.0
+
+## Breaking changes
+
+* Remove as funcoes `get_irradiancia_observada` e `get_irradiancia_prevista` e os schemas
+  `get_schema_irradiancia_observada` e `get_schema_irradiancia_prevista`; o pacote passa a suportar
+  apenas as tabelas de geracao eolica
+
+## New features
 
 * Add suporte a tabelas de vento observado com multiplas fontes no pacote
-  
+* Listagem de arquivos em buckets S3 passa a respeitar o endpoint configurado via
+  `dbinterface::use_s3_endpoint()`
+
+## Misc
+
+* Substitui o banco mock de `inst/extdata/input` pelos parquets de geracao eolica do weol-mh e
+  remove `inst/extdata/output`
+* Eleva versao minima de `dbinterface` para 0.11.1, que corrige a leitura de parquets, e fixa
+  `Remotes` em `lkhenayfis/dbinterface@v0.11.1`
+* Add `withr` e `arrow` aos Suggests
+* Testes de S3 passam a rodar contra um mock LocalStack (`dev/localstack`); sem o container eles
+  sao pulados, e `WEOLIO_REQUIRE_LOCALSTACK=true` transforma a ausencia em erro
+* CI de cobertura sobe o LocalStack antes dos testes; os segredos AWS revogados saem dos workflows
+
 # weolIO 0.3.1
 
 * Fork do pfvIO -> weolIO renomeando funcoes e metadados
