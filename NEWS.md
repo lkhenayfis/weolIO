@@ -1,6 +1,10 @@
+# master
+
+* Add suporte a tabelas de vento observado com multiplas fontes no pacote
+  
 # weolIO 0.3.1
 
-Fork do pfvIO -> weolIO renomeando funcoes e metadados
+* Fork do pfvIO -> weolIO renomeando funcoes e metadados
 
 # pfvIO 0.3.1
 
