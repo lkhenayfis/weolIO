@@ -32,9 +32,12 @@ lista_arquivos.uri_local <- function(uri) list.files(uri, pattern = supported_fi
 
 lista_arquivos.uri_s3 <- function(uri) {
     splitted <- split_bucket_prefix(uri)
-    arqs <- aws.s3::get_bucket(splitted[1], splitted[2])
-    arqs <- sapply(unname(arqs), "[[", "Key")
-    arqs <- arqs[sapply(arqs, grepl, pattern = supported_files(TRUE))]
+    arqs <- do.call(
+        aws.s3::get_bucket,
+        c(list(splitted[1], splitted[2]), dbinterface::s3_endpoint_opts())
+    )
+    arqs <- vapply(unname(arqs), "[[", character(1), "Key")
+    arqs <- arqs[grepl(supported_files(TRUE), arqs)]
     sub(".*/", "", arqs)
 }
 

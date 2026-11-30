@@ -3,3 +3,7 @@
 ^.Renviron$
 ^README\.Rmd$
 ^\.github$
+^dev$
+^stack-up$
+^stack-down$
+^plans$
