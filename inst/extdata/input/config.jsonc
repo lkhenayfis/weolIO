@@ -1,3 +1,50 @@
 {
-    "nome": 1
+    "mode": "train",
+    "input": ".",
+    "output": "./out",
+    "artifact": "./artifact",
+    "janela": [
+        "2025-01-01",
+        "2026-06-30"
+    ],
+    "ids_usinas": [
+        "BAACA1"
+    ],
+    "ordem_prioridade_fontes_ger": [
+        "PI",
+        "CCEE",
+        "CCEE1h"
+    ],
+    "ordem_prioridade_fontes_ven": [
+        "PI",
+        "EPE_Consis"
+    ],
+    "consistencia": {
+        "geracao": {
+            "janelas_congelamento": [
+                5,
+                8
+            ],
+            "limiares_congelamento": [
+                0.01,
+                0.1
+            ],
+            "zeros_consecutivos_max": 48,
+            "fator_limite_superior": 1.1
+        },
+        "vento": {
+            "janelas_congelamento": [
+                5,
+                8
+            ],
+            "limiares_congelamento": [
+                0.1,
+                0.5
+            ],
+            "zeros_consecutivos_max": 48,
+            "limite_superior_ms": 30,
+            "min_amostras_correcao": 30,
+            "min_correlacao_correcao": 0.6
+        }
+    }
 }
