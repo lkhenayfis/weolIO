@@ -43,15 +43,15 @@ print(conn)
 #> - Conteudo:  
 #> - Campos: id_fonte_observacao <string>, id_usina <string>, data_hora_observacao <datetime>, valor <float>, status <int> 
 #> 
-#> Tabela: irradiancia_prevista
-#> - Conteudo:  
-#> - Campos: id_modelo_nwp <string>, latitude <float>, longitude <float>, data_hora_rodada <datetime>, data_hora_previsao <datetime>, valor <float> 
-#> 
 #> Tabela: melhor_historico_geracao_sem_cortes
 #> - Conteudo:  
 #> - Campos: id_fonte_observacao <string>, id_usina <string>, data_hora_observacao <datetime>, valor <float>, status <int> 
 #> 
 #> Tabela: melhor_historico_geracao
+#> - Conteudo:  
+#> - Campos: id_fonte_observacao <string>, id_usina <string>, data_hora_observacao <datetime>, valor <float>, status <int> 
+#> 
+#> Tabela: melhor_historico_vento
 #> - Conteudo:  
 #> - Campos: id_fonte_observacao <string>, id_usina <string>, data_hora_observacao <datetime>, valor <float>, status <int> 
 #> 
@@ -61,26 +61,30 @@ print(conn)
 #> 
 #> Tabela: usinas
 #> - Conteudo:  
-#> - Campos: id_usina <string>, latitude <float>, longitude <float>, capacidade_instalada_MW <float>, data_inicio_operacao_comercial <datetime>
+#> - Campos: id_usina <string>, latitude <float>, longitude <float>, capacidade_instalada_MW <float>, data_inicio_operacao_comercial <datetime> 
+#> 
+#> Tabela: vento_observado
+#> - Conteudo:  
+#> - Campos: id_fonte_observacao <string>, id_usina <string>, data_hora_observacao <datetime>, valor <float>, status <int>
 ```
 
 Uma vez estabelecida a conexao com um banco, as funcoes `get_*` podem
 ser utilizada para ler dados (veja `?weolio_getters`)
 
 ``` r
-dataset <- get_geracao_observada(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-07-01")
+dataset <- get_geracao_observada(conn, id_usina = "BAACA1", data_hora_observacao = "2025-07-01")
 print(dataset)
-#>      id_fonte_observacao id_usina data_hora_observacao valor status
-#>                   <char>   <char>               <POSc> <num>  <int>
-#>   1:                  PI   BAUFI1  2025-07-01 00:00:00     0     NA
-#>   2:                  PI   BAUFI1  2025-07-01 00:30:00     0     NA
-#>   3:                  PI   BAUFI1  2025-07-01 01:00:00     0     NA
-#>   4:                  PI   BAUFI1  2025-07-01 01:30:00     0     NA
-#>   5:                  PI   BAUFI1  2025-07-01 02:00:00     0     NA
-#>  ---                                                               
-#> 140:              CCEE1h   BAUFI1  2025-07-01 21:30:00   999     NA
-#> 141:              CCEE1h   BAUFI1  2025-07-01 22:00:00   999     NA
-#> 142:              CCEE1h   BAUFI1  2025-07-01 22:30:00   999     NA
-#> 143:              CCEE1h   BAUFI1  2025-07-01 23:00:00   999     NA
-#> 144:              CCEE1h   BAUFI1  2025-07-01 23:30:00   999     NA
+#>      id_fonte_observacao id_usina data_hora_observacao  valor status
+#>                   <char>   <char>               <POSc>  <num>  <int>
+#>   1:              CCEE1h   BAACA1  2025-07-01 00:00:00 24.669      0
+#>   2:                  PI   BAACA1  2025-07-01 00:00:00 25.053      0
+#>   3:                CCEE   BAACA1  2025-07-01 00:00:00 25.067      0
+#>   4:                  PI   BAACA1  2025-07-01 00:30:00 24.228      0
+#>   5:                CCEE   BAACA1  2025-07-01 00:30:00 24.270      0
+#>  ---                                                                
+#> 140:              CCEE1h   BAACA1  2025-07-01 23:00:00 26.164      0
+#> 141:                  PI   BAACA1  2025-07-01 23:00:00 26.610      0
+#> 142:                CCEE   BAACA1  2025-07-01 23:30:00 25.684      0
+#> 143:              CCEE1h   BAACA1  2025-07-01 23:30:00 26.164      0
+#> 144:                  PI   BAACA1  2025-07-01 23:30:00 25.654      0
 ```

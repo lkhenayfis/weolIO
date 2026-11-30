@@ -8,9 +8,10 @@
 #' * `potencia_disponivel_observada`
 #' * `geracao_observada`
 #' * `corte_observado`
-#' * `irradiancia_prevista`
 #' * `melhor_historico_geracao`
 #' * `melhor_historico_geracao_sem_cortes`
+#' * `vento_observado`
+#' * `melhor_historico_vento`
 #' 
 #' Qualquer nome diferente destes levantara um erro
 #' 
@@ -46,7 +47,6 @@ valida_filtra_tabelas <- function(tabelas) {
 #' * `potencia_disponivel_observada`
 #' * `geracao_observada`
 #' * `corte_observado`
-#' * `irradiancia_prevista`
 #' * `melhor_historico_geracao`
 #' * `melhor_historico_geracao_sem_cortes`
 #' * `vento_observado`
@@ -59,9 +59,7 @@ supported_tables <- function() {
         "usinas",
         "potencia_disponivel_observada",
         "geracao_observada",
-        "irradiancia_observada",
         "corte_observado",
-        "irradiancia_prevista",
         "melhor_historico_geracao",
         "melhor_historico_geracao_sem_cortes",
         "vento_observado",

@@ -30,21 +30,21 @@
 #' conn <- conectamock_weol(dir)
 #' 
 #' # buscando geracao observada de uma usina especifica e todas as fontes
-#' dt <- get_geracao_observada(conn, id_usina = "BAUFI1")
+#' dt <- get_geracao_observada(conn, id_usina = "BAACA1")
 #' 
 #' # mesma usina e apenas dados do PI
-#' dt <- get_geracao_observada(conn, id_usina = "BAUFI1", id_fonte_observacao = "PI")
+#' dt <- get_geracao_observada(conn, id_usina = "BAACA1", id_fonte_observacao = "PI")
 #' 
-#' # conjunto de tres usinas e apenas dados do PI
-#' dt <- get_melhor_historico_geracao(conn, id_usina = c("BAUFI1", "BAUFI2", "BAUFI3"))
+#' # mesma usina e dados do PI e da CCEE
+#' dt <- get_geracao_observada(conn, id_usina = "BAACA1", id_fonte_observacao = c("PI", "CCEE"))
 #' 
 #' # EXEMPLOS DE SUBSET DE DATA ---------------------------
 #' 
 #' # pegando apenas o dia de 2025-06-10
-#' dt <- get_geracao_observada(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-06-10")
+#' dt <- get_geracao_observada(conn, id_usina = "BAACA1", data_hora_observacao = "2025-06-10")
 #' 
 #' # pegando janela 2025-06-20 10:00:00 a 2025-06-25 19:30:00
-#' dt <- get_geracao_observada(conn, id_usina = "BAUFI1",
+#' dt <- get_geracao_observada(conn, id_usina = "BAACA1",
 #'     data_hora_observacao = "2025-06-20 10:00:00/2025-06-25 19:30:00")
 #' 
 #' @seealso [`get_config`]
@@ -153,26 +153,6 @@ get_melhor_historico_vento <- function(conn, ...) {
 }
 
 #' @rdname weolio_getters
-#'
-#' @export
-
-get_irradiancia_observada <- function(conn, ...) {
-    lg <- get_pkg_logger()
-    lg$debug("Lendo dados de irradiancia observada...")
-
-    dt <- dbinterface::getfromdb(conn, "irradiancia_observada", ...)
-    valida_dado_singular_completo(dt,
-        guess_col_names("irradiancia_observada"),
-        guess_col_types("irradiancia_observada"),
-        guess_col_limits("irradiancia_observada")
-    )
-
-    lg$debug("Dados de irradiancia observada lidos com sucesso")
-
-    return(dt)
-}
-
-#' @rdname weolio_getters
 #' 
 #' @export
 
@@ -188,26 +168,6 @@ get_corte_observado <- function(conn, ...) {
     )
 
     lg$debug("Dados de corte observado lidos com sucesso")
-
-    return(dt)
-}
-
-#' @rdname weolio_getters
-#' 
-#' @export
-
-get_irradiancia_prevista <- function(conn, ...) {
-    lg <- get_pkg_logger()
-    lg$debug("Lendo dados de irradiancia prevista...")
-
-    dt <- dbinterface::getfromdb(conn, "irradiancia_prevista", ...)
-    valida_dado_singular_completo(dt,
-        guess_col_names("irradiancia_prevista"),
-        guess_col_types("irradiancia_prevista"),
-        guess_col_limits("irradiancia_prevista")
-    )
-
-    lg$debug("Dados de irradiancia prevista lidos com sucesso")
 
     return(dt)
 }

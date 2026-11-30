@@ -5,11 +5,11 @@
 \alias{get_schema_usinas}
 \alias{get_schema_potencia_disponivel_observada}
 \alias{get_schema_geracao_observada}
-\alias{get_schema_irradiancia_observada}
 \alias{get_schema_corte_observado}
-\alias{get_schema_irradiancia_prevista}
 \alias{get_schema_melhor_historico_geracao}
 \alias{get_schema_melhor_historico_geracao_sem_cortes}
+\alias{get_schema_vento_observado}
+\alias{get_schema_melhor_historico_vento}
 \title{Wrappers De Schemas Individuais}
 \usage{
 get_schema_usinas()
@@ -18,15 +18,15 @@ get_schema_potencia_disponivel_observada()
 
 get_schema_geracao_observada()
 
-get_schema_irradiancia_observada()
-
 get_schema_corte_observado()
-
-get_schema_irradiancia_prevista()
 
 get_schema_melhor_historico_geracao()
 
 get_schema_melhor_historico_geracao_sem_cortes()
+
+get_schema_vento_observado()
+
+get_schema_melhor_historico_vento()
 }
 \value{
 lista representando o schema da tabela

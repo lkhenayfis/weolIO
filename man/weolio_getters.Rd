@@ -5,9 +5,9 @@
 \alias{get_usinas}
 \alias{get_potencia_disponivel_observada}
 \alias{get_geracao_observada}
-\alias{get_irradiancia_observada}
+\alias{get_vento_observado}
+\alias{get_melhor_historico_vento}
 \alias{get_corte_observado}
-\alias{get_irradiancia_prevista}
 \alias{get_melhor_historico_geracao}
 \alias{get_melhor_historico_geracao_sem_cortes}
 \title{Getters De Dados Individuais}
@@ -18,11 +18,11 @@ get_potencia_disponivel_observada(conn, ...)
 
 get_geracao_observada(conn, ...)
 
-get_irradiancia_observada(conn, ...)
+get_vento_observado(conn, ...)
+
+get_melhor_historico_vento(conn, ...)
 
 get_corte_observado(conn, ...)
-
-get_irradiancia_prevista(conn, ...)
 
 get_melhor_historico_geracao(conn, ...)
 
@@ -63,21 +63,21 @@ dir  <- system.file("extdata/input", package = "weolIO")
 conn <- conectamock_weol(dir)
 
 # buscando geracao observada de uma usina especifica e todas as fontes
-dt <- get_geracao_observada(conn, id_usina = "BAUFI1")
+dt <- get_geracao_observada(conn, id_usina = "BAACA1")
 
 # mesma usina e apenas dados do PI
-dt <- get_geracao_observada(conn, id_usina = "BAUFI1", id_fonte_observacao = "PI")
+dt <- get_geracao_observada(conn, id_usina = "BAACA1", id_fonte_observacao = "PI")
 
-# conjunto de tres usinas e apenas dados do PI
-dt <- get_melhor_historico_geracao(conn, id_usina = c("BAUFI1", "BAUFI2", "BAUFI3"))
+# mesma usina e dados do PI e da CCEE
+dt <- get_geracao_observada(conn, id_usina = "BAACA1", id_fonte_observacao = c("PI", "CCEE"))
 
 # EXEMPLOS DE SUBSET DE DATA ---------------------------
 
 # pegando apenas o dia de 2025-06-10
-dt <- get_geracao_observada(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-06-10")
+dt <- get_geracao_observada(conn, id_usina = "BAACA1", data_hora_observacao = "2025-06-10")
 
 # pegando janela 2025-06-20 10:00:00 a 2025-06-25 19:30:00
-dt <- get_geracao_observada(conn, id_usina = "BAUFI1",
+dt <- get_geracao_observada(conn, id_usina = "BAACA1",
     data_hora_observacao = "2025-06-20 10:00:00/2025-06-25 19:30:00")
 
 }

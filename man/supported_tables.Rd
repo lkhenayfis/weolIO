@@ -19,8 +19,9 @@ Atualmente sao suportados os seguintes tipos de arquivos tabulares
 \item \code{potencia_disponivel_observada}
 \item \code{geracao_observada}
 \item \code{corte_observado}
-\item \code{irradiancia_prevista}
 \item \code{melhor_historico_geracao}
 \item \code{melhor_historico_geracao_sem_cortes}
+\item \code{vento_observado}
+\item \code{melhor_historico_vento}
 }
 }

@@ -51,6 +51,6 @@ Uma vez estabelecida a conexao com um banco, as funcoes `get_*` podem ser utiliz
 (veja `?weolio_getters`)
 
 ```{r, eval = TRUE}
-dataset <- get_geracao_observada(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-07-01")
+dataset <- get_geracao_observada(conn, id_usina = "BAACA1", data_hora_observacao = "2025-07-01")
 print(dataset)
 ```
