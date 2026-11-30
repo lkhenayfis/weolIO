@@ -43,18 +43,14 @@ bucket s3
 
 ```{r, eval = TRUE}
 # exemplo com os dados internos do pacote
-conn <- conectamock_weol(system.file("extdata", package = "weolIO"))
+conn <- conectamock_weol(system.file("extdata/input", package = "weolIO"))
 print(conn)
 ```
 
-Uma vez estabelecida a conexao com um banco, `get_dataset` pode ser utilizada para ler um conjunto
-completo de dados
+Uma vez estabelecida a conexao com um banco, as funcoes `get_*` podem ser utilizada para ler dados
+(veja `?weolio_getters`)
 
 ```{r, eval = TRUE}
-dataset <- get_dataset(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-07-01",
-    data_hora_previsao = "2025-07-01")
-lapply(dataset, head)
+dataset <- get_geracao_observada(conn, id_usina = "BAUFI1", data_hora_observacao = "2025-07-01")
+print(dataset)
 ```
-
-Os argumentos nomeados de `get_dataset` correspondem aos subsets sendo aplicados. Para mais detalhes
-a respeito, use `help("weolio_getters")`
