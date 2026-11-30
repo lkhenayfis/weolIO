@@ -5,9 +5,10 @@ test_that("valida_filtra_tabelas", {
         "potencia_disponivel_observada",
         "geracao_observada",
         "corte_observado",
-        "irradiancia_prevista",
         "melhor_historico_geracao",
-        "melhor_historico_geracao_sem_cortes"
+        "melhor_historico_geracao_sem_cortes",
+        "vento_observado",
+        "melhor_historico_vento"
     )
 
     expect_equal(valida_filtra_tabelas(nomes), nomes)
@@ -19,7 +20,7 @@ test_that("valida_filtra_tabelas", {
 
 test_that("valida_nomes_colunas", {
 
-    dd <- fread(system.file("extdata/input/usinas.csv", package = "weolIO"))
+    dd <- setDT(arrow::read_parquet(system.file("extdata/input/usinas.parquet", package = "weolIO")))
     nomes <- c("id_usina", "latitude", "longitude", "capacidade_instalada_MW", "data_inicio_operacao_comercial")
     expect_no_error(valida_nomes_colunas(dd, nomes))
 
@@ -32,7 +33,7 @@ test_that("valida_nomes_colunas", {
 
 test_that("valida_tipos_colunas", {
 
-    dd <- fread(system.file("extdata/input/usinas.csv", package = "weolIO"))
+    dd <- setDT(arrow::read_parquet(system.file("extdata/input/usinas.parquet", package = "weolIO")))
     tipos <- structure(
         c("character", "numeric", "numeric", "numeric", "POSIXct"),
         names = c("id_usina", "latitude", "longitude", "capacidade_instalada_MW",
@@ -53,10 +54,9 @@ test_that("valida_tipos_colunas", {
 
 test_that("valida_limites_colunas", {
 
-    dd <- fread(system.file("extdata/input/usinas.csv", package = "weolIO"))
-    limites <- structure(
-        list(latitude = c(-90, 90), longitude = c(-180, 180), capacidade_instalada_MW = c(0, Inf)),
-        names = c("latitude", "longitude", "capacidade_instalada_MW")
+    dd <- setDT(arrow::read_parquet(system.file("extdata/input/usinas.parquet", package = "weolIO")))
+    limites <- list(
+        latitude = c(-90, 90), longitude = c(-180, 180), capacidade_instalada_MW = c(0, Inf)
     )
     expect_no_error(valida_limites_colunas(dd, limites))
 
@@ -66,7 +66,7 @@ test_that("valida_limites_colunas", {
     limites[[1]] <- 1
     expect_error(valida_limites_colunas(dd, limites))
 
-    limites[[1]] <- c(1:10)
+    limites[[1]] <- 1:10
     expect_error(valida_limites_colunas(dd, limites))
 
     limites <- limites[-1]

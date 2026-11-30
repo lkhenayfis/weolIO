@@ -50,8 +50,8 @@ test_that("get_schemas", {
     )
 
     expect_identical(
-        get_schemas("irradiancia_prevista")[[1]],
-        get_schema_irradiancia_prevista()
+        get_schemas("vento_observado")[[1]],
+        get_schema_vento_observado()
     )
 
     expect_identical(
@@ -62,6 +62,11 @@ test_that("get_schemas", {
     expect_identical(
         get_schemas("melhor_historico_geracao")[[1]],
         get_schema_melhor_historico_geracao()
+    )
+
+    expect_identical(
+        get_schemas("melhor_historico_vento")[[1]],
+        get_schema_melhor_historico_vento()
     )
 
     expect_identical(

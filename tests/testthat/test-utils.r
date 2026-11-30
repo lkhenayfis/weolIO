@@ -20,19 +20,19 @@ test_that("guessers", {
     )
     expect_equal(tipos_corte_obs, expect)
 
-    tipos_corte_obs <- guess_col_types("irradiancia_prevista")
+    tipos_vento_obs <- guess_col_types("vento_observado")
     expect <- structure(
-        c("character", "numeric", "numeric", "POSIXct", "POSIXct", "numeric"),
-        names = c("id_modelo_nwp", "latitude", "longitude", "data_hora_rodada", "data_hora_previsao", "valor")
+        c("character", "character", "POSIXct", "numeric", "integer"),
+        names = c("id_fonte_observacao", "id_usina", "data_hora_observacao", "valor", "status")
     )
-    expect_equal(tipos_corte_obs, expect)
+    expect_equal(tipos_vento_obs, expect)
 
     # limites
 
     limites_pot_disp <- guess_col_limits("potencia_disponivel_observada")
     expect_equal(limites_pot_disp, list(valor = c(0, Inf)))
 
-    limites_pot_disp <- guess_col_limits("usinas")
+    limites_usinas <- guess_col_limits("usinas")
     expect <- list(latitude = c(-90, 90), longitude = c(-180, 180), capacidade_instalada_MW = c(0, Inf))
-    expect_equal(limites_pot_disp, expect)
+    expect_equal(limites_usinas, expect)
 })
