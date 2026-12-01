@@ -3,27 +3,29 @@ arquivos_esperados <- c("config.jsonc", "corte_observado.parquet", "geracao_obse
     "melhor_historico_vento.parquet", "potencia_disponivel_observada.parquet", "usinas.parquet",
     "vento_observado.parquet")
 
-test_that("uri_methods -- Local", {
-    local <- system.file("extdata/input", package = "weolIO")
-    uri <- classifica_uri(local)
+describe("uri_methods", {
+    it("Local", {
+        local <- system.file("extdata/input", package = "weolIO")
+        uri <- classifica_uri(local)
 
-    expect_equal(unclass(uri), local)
-    expect_true(inherits(uri, "uri_local"))
+        expect_equal(unclass(uri), local)
+        expect_true(inherits(uri, "uri_local"))
 
-    arqs <- lista_arquivos(uri)
-    expect_setequal(arqs, arquivos_esperados)
-})
+        arqs <- lista_arquivos(uri)
+        expect_setequal(arqs, arquivos_esperados)
+    })
 
-test_that("uri_methods -- S3", {
-    skip_if_no_localstack()
-    s3 <- "s3://ons-pem-historico/solar/weolIO-teste"
-    uri <- classifica_uri(s3)
+    it("S3", {
+        skip_if_no_localstack()
+        s3 <- "s3://ons-pem-historico/solar/weolIO-teste"
+        uri <- classifica_uri(s3)
 
-    expect_equal(unclass(uri), s3)
-    expect_true(inherits(uri, "uri_s3"))
+        expect_equal(unclass(uri), s3)
+        expect_true(inherits(uri, "uri_s3"))
 
-    arqs <- lista_arquivos(uri)
-    expect_setequal(arqs, arquivos_esperados)
+        arqs <- lista_arquivos(uri)
+        expect_setequal(arqs, arquivos_esperados)
+    })
 })
 
 test_that("id_tipo_arquivo", {
