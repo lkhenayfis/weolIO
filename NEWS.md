@@ -1,3 +1,9 @@
+# weolIO 0.4.1
+
+## Bug fixes
+
+* Deixa de exportar `get_pkg_logger()`, evitando conflito com acesso ao logger nos pacotes downstream
+
 # weolIO 0.4.0
 
 ## Breaking changes

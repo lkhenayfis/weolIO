@@ -21,8 +21,6 @@ logger_setup <- function(level = Sys.getenv("LOG_LEVEL", unset = "info")) {
 #' Funcao auxiliar para acesso ao logger do pacote
 #'
 #' @return objeto [`lgr::Logger`] gerado por [`logger_setup`]
-#'
-#' @export
 
 get_pkg_logger <- function() {
     get("lg", envir = asNamespace("weolIO"))
